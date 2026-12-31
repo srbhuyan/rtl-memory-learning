@@ -1,0 +1,769 @@
+╭─── Claude Code v2.1.179 ─────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│             Welcome back Soumya Ranjan!            │ started                 │
+│                                                    │ Run /init to create a … │
+│                       ▐▛███▜▌                      │ ─────────────────────── │
+│                      ▝▜█████▛▘                     │ What's new              │
+│                        ▘▘ ▝▝                       │ Fixed mid-stream conne… │
+│ Sonnet 4.6 · Claude Pro · soumya.tiklu@gmail.com's │ Fixed mouse-wheel scro… │
+│ Organization                                       │ Fixed a sandbox `denyR… │
+│           ~/projects/rtl-memory-learning           │ /release-notes for more │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+ ▎ Meet Fable 5, our newest model for complex, long-running work. Switch anytime with /model.
+
+❯ I want to learn rtl memory related implementations, cache management, memory  
+  management, memory access etc. Plan a learning path for me to become a master 
+  at rtl memory related operations. I am an  VLSI engineering student           
+
+● Let me check your memory profile first, then build a structured learning path
+  for you.
+
+  Listed 1 directory, recalled 1 memory (ctrl+o to expand)
+
+● No prior memories. Let me save your profile and build the learning plan.
+
+  Wrote 2 memories (ctrl+o to expand)
+
+● Here is your complete RTL memory mastery learning path, structured as
+  progressive phases:
+
+  ---
+  RTL Memory Mastery — Learning Path for VLSI Engineers
+
+  ---
+  Phase 1 — Memory Fundamentals (2–3 weeks)
+
+  Goal: Understand what memory is at the transistor and RTL boundary before
+  writing a single line of Verilog.
+
+  ┌────────────────────┬────────────────────────────────────────────────────┐
+  │       Topic        │                   What to Learn                    │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ SRAM bit-cell      │ 6T cell operation, read/write stability, sense     │
+  │                    │ amplifier                                          │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ DRAM vs SRAM       │ Retention, refresh, access time tradeoffs          │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ ROM types          │ Mask ROM, EEPROM, Flash — RTL modeling differences │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Timing parameters  │ Setup/hold, access time (tAA), cycle time (tRC),   │
+  │                    │ $setup/$hold in Verilog                            │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Memory interface   │ CE, WE, OE, addr/data bus, byte-enable (BE/BEN)    │
+  │ signals            │                                                    │
+  └────────────────────┴────────────────────────────────────────────────────┘
+
+  Practice: Model a behavioral SRAM in SystemVerilog (always_ff + 2D array).
+  Simulate read/write with a testbench.
+
+  ---
+  Phase 2 — RTL Memory Modeling (3–4 weeks)
+
+  Goal: Write synthesizable and simulation-accurate memory models.
+
+  ┌────────────────────────────┬────────────────────────────────────────────┐
+  │           Topic            │                 Key Skills                 │
+  ├────────────────────────────┼────────────────────────────────────────────┤
+  │ Synchronous vs             │ Registered outputs, pipeline stages        │
+  │ asynchronous SRAM          │                                            │
+  ├────────────────────────────┼────────────────────────────────────────────┤
+  │ Single-port / dual-port /  │ Read-write conflicts, bypass logic         │
+  │ multi-port RAM             │                                            │
+  ├────────────────────────────┼────────────────────────────────────────────┤
+  │ FIFO design                │ Circular buffer, full/empty flags,         │
+  │                            │ gray-code pointers (CDC-safe)              │
+  ├────────────────────────────┼────────────────────────────────────────────┤
+  │ ROM inference              │ case statements that synthesize to ROM,    │
+  │                            │ LUT vs BRAM                                │
+  ├────────────────────────────┼────────────────────────────────────────────┤
+  │ Memory compiler awareness  │ How $readmemh/$readmemb map to real macro  │
+  │                            │ usage                                      │
+  └────────────────────────────┴────────────────────────────────────────────┘
+
+  Practice: Implement a synchronous dual-port SRAM with read-write bypass.
+  Implement a parameterized FIFO with correct gray-code pointers.
+
+  ---
+  Phase 3 — Memory Controllers (4–5 weeks)
+
+  Goal: Build the logic that drives memory macros from a processor or bus.
+
+  ┌─────────────────────────┬───────────────────────────────────────────────┐
+  │          Topic          │                  Key Skills                   │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ SRAM controller FSM     │ Idle→Read→Write state machine, timing         │
+  │                         │ compliance                                    │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ DRAM controller basics  │ SDRAM commands (ACT, READ, WRITE, PRE, REF),  │
+  │                         │ tRCD/tCAS/tRP                                 │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ AXI/AHB memory-mapped   │ Burst transactions, address decoding,         │
+  │ interface               │ handshake                                     │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Arbitration             │ Round-robin, priority, weighted-fair among    │
+  │                         │ multiple requestors                           │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ ECC integration         │ SECDED encoding/decoding in RTL, error        │
+  │                         │ injection for verification                    │
+  └─────────────────────────┴───────────────────────────────────────────────┘
+
+  Practice: Build an AHB-lite to synchronous SRAM bridge. Implement a simple
+  SDRAM controller that handles single-beat reads and auto-refresh.
+
+  ---
+  Phase 4 — Cache Design (5–6 weeks)
+
+  Goal: Understand and implement cache hierarchies — the hardest and most
+  rewarding topic.
+
+  ┌─────────────────────┬───────────────────────────────────────────────────┐
+  │        Topic        │                    Key Skills                     │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ Cache basics        │ Direct-mapped, set-associative,                   │
+  │                     │ fully-associative; tag/index/offset               │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ Replacement         │ LRU (pseudo-LRU in RTL), FIFO, random — hardware  │
+  │ policies            │ cost of each                                      │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ Write policies      │ Write-through vs write-back; write-allocate vs    │
+  │                     │ no-allocate                                       │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ Cache FSM           │ Miss handling: fill from DRAM, evict dirty line,  │
+  │                     │ refill                                            │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ L1/L2 hierarchy     │ Inclusive vs exclusive vs non-inclusive caches    │
+  ├─────────────────────┼───────────────────────────────────────────────────┤
+  │ Critical-word-first │ Pipelining the fill to satisfy the miss before    │
+  │                     │ full line is loaded                               │
+  └─────────────────────┴───────────────────────────────────────────────────┘
+
+  Practice: Implement a direct-mapped write-back cache with parameterized line
+  size and depth. Add pseudo-LRU to make it 2-way set-associative.
+
+  ---
+  Phase 5 — Memory Access Patterns & Performance (3–4 weeks)
+
+  Goal: Analyze and optimize how memory is accessed in real designs.
+
+  ┌───────────────────────┬─────────────────────────────────────────────────┐
+  │         Topic         │                   Key Skills                    │
+  ├───────────────────────┼─────────────────────────────────────────────────┤
+  │ Spatial/temporal      │ Why stride-1 access is fast; prefetching logic  │
+  │ locality              │                                                 │
+  ├───────────────────────┼─────────────────────────────────────────────────┤
+  │ Memory-level          │ Out-of-order memory requests, MSHR (Miss Status │
+  │ parallelism           │  Holding Registers)                             │
+  ├───────────────────────┼─────────────────────────────────────────────────┤
+  │ Bank interleaving     │ DRAM bank mapping to hide tRP/tRAS; RTL address │
+  │                       │  shuffling                                      │
+  ├───────────────────────┼─────────────────────────────────────────────────┤
+  │ Prefetch engines      │ Hardware stream prefetcher FSM in RTL           │
+  ├───────────────────────┼─────────────────────────────────────────────────┤
+  │ Memory bandwidth      │ Back-of-envelope: freq × bus-width × efficiency │
+  │ analysis              │                                                 │
+  └───────────────────────┴─────────────────────────────────────────────────┘
+
+  Practice: Analyze cache miss rates with different access patterns using a
+  cycle-accurate SystemVerilog testbench.
+
+  ---
+  Phase 6 — Memory Coherence & Multi-core (4–5 weeks)
+
+  Goal: Understand how shared memory works when multiple cores exist.
+
+  ┌────────────────────┬────────────────────────────────────────────────────┐
+  │       Topic        │                     Key Skills                     │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Coherence problem  │ Why caches become inconsistent; dirty/stale states │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ MESI protocol      │ Modified/Exclusive/Shared/Invalid state            │
+  │                    │ transitions in RTL                                 │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Snooping vs        │ Bus-based snooping FSM; directory entry RTL        │
+  │ directory          │ structure                                          │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Memory ordering    │ Acquire/release semantics; store buffer and load   │
+  │                    │ forwarding                                         │
+  ├────────────────────┼────────────────────────────────────────────────────┤
+  │ Interconnect       │ Ring bus, crossbar, mesh — latency and coherence   │
+  │ impact             │ traffic                                            │
+  └────────────────────┴────────────────────────────────────────────────────┘
+
+  Practice: Implement a 2-core snooping MESI cache coherence FSM in
+  SystemVerilog. Write directed tests that provoke all state transitions.
+
+  ---
+  Phase 7 — Advanced Topics (ongoing)
+
+  ┌──────────────────────────────┬──────────────────────────────────────────┐
+  │            Topic             │              Why It Matters              │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ Power-gating memory macros   │ SLEEP/RETAIN signals, state retention    │
+  │                              │ design                                   │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ MBIST (Memory Built-In       │ March algorithms (March C-, MATS+) in    │
+  │ Self-Test)                   │ RTL                                      │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ Scrubbing & ECC management   │ Background ECC correction in             │
+  │                              │ long-running systems                     │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ Virtual memory / TLB         │ Page table walk engine, TLB miss handler │
+  │                              │  RTL                                     │
+  ├──────────────────────────────┼──────────────────────────────────────────┤
+  │ NVM controllers (PCIe, HBM)  │ Emerging memory protocols and their      │
+  │                              │ controller RTL                           │
+  └──────────────────────────────┴──────────────────────────────────────────┘
+
+  ---
+  Tools & Resources by Phase
+
+  ┌───────────────────────────┬─────────────────────────────────────────────┐
+  │           Tool            │                     Use                     │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ SystemVerilog             │ Primary implementation language             │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ Icarus Verilog /          │ Free open-source simulation                 │
+  │ Verilator                 │                                             │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ GTKWave                   │ Waveform analysis                           │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ Synopsys VCS / Cadence    │ Industry simulators (if you have access)    │
+  │ Xcelium                   │                                             │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ RISC-V cores (CVA6,       │ Real open-source cache RTL to study         │
+  │ Rocket)                   │                                             │
+  ├───────────────────────────┼─────────────────────────────────────────────┤
+  │ OpenRAM                   │ Open-source SRAM compiler — see real macro  │
+  │                           │ interfaces                                  │
+  └───────────────────────────┴─────────────────────────────────────────────┘
+
+  Key open-source RTL to read: CVA6 (formerly Ariane) has a complete L1 D-cache
+  + I-cache in SystemVerilog. Rocket Chip has an L1/L2 cache hierarchy in Chisel
+  (readable as generated Verilog).
+
+  ---
+  Suggested Weekly Cadence
+
+  1. Read the theory (textbook / paper)
+  2. Sketch the block diagram + FSM on paper
+  3. Implement in SystemVerilog
+  4. Write a directed testbench, then a constrained-random one
+  5. Review waveforms, fix corner cases
+  6. Study one real open-source implementation of the same thing
+
+  ---
+  Recommended References
+
+  - "Computer Organization and Design RISC-V Edition" — Patterson & Hennessy
+  (Chapters 5–6 for cache)
+  - "Digital Design and Computer Architecture" — Harris & Harris (RTL-first
+  approach)
+  - "Memory Systems: Cache, DRAM, Disk" — Jacob, Ng, Wang (deep DRAM focus)
+  - "A Primer on Memory Consistency and Cache Coherence" — Sorin, Hill, Wood
+  (free PDF)
+  - IEEE JEDEC LPDDR/DDR specs (read the actual spec — it's how industry
+  engineers learn)
+
+  ---
+  Start today: Phase 1 → model a synchronous single-port SRAM in SystemVerilog,
+  write a self-checking testbench. That single exercise touches timing,
+  interfaces, and simulation all at once.
+
+  Want me to generate the Phase 1 starter code and testbench to kick things off?
+
+✻ Sautéed for 1m 0s
+
+❯ Create all phases starter scaffolds for me. Add some difficult projects to    
+  solidify the understanding                                                    
+
+● I'll generate all phase scaffolds plus difficult capstone projects. Let me
+  check the directory first, then write everything in parallel batches.
+
+  Listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● Good. Now writing all files in parallel batches.
+
+● Write(phase1_fundamentals/sram_sp/sram_sp.sv)
+  ⎿  Wrote 41 lines to phase1_fundamentals/sram_sp/sram_sp.sv
+       1 // Synchronous single-port SRAM with byte enables
+       2 // Synthesizes to block RAM on FPGAs; use as behavioral model fo
+         r ASIC macro verification
+       4 
+       5 module sram_sp #(
+       6     parameter  int DEPTH   = 1024,       // number of words
+       7     parameter  int WIDTH   = 32,         // bits per word
+       8     parameter  int N_BYTES = WIDTH / 8   // byte-enable lanes (W
+       9 ) (
+      10     input  logic                  clk,
+     … +37 lines (ctrl+o to expand)
+
+● Write(phase1_fundamentals/rom_sync/rom_sync.sv)
+  ⎿  Wrote 29 lines to phase1_fundamentals/rom_sync/rom_sync.sv
+       1 // Synchronous ROM — infers LUT or BRAM depending on synthesizer
+       2 // Loaded from $readmemh at elaboration; content is immutable af
+         ter that
+       4 
+       5 module rom_sync #(
+       6     parameter int DEPTH    = 256,
+       7     parameter int WIDTH    = 32,
+       8     parameter     HEX_FILE = ""   // path to .hex init file; emp
+       9 ) (
+      10     input  logic                     clk,
+     … +21 lines (ctrl+o to expand)
+
+● Write(phase1_fundamentals/sram_sp/tb_sram_sp.sv)
+  ⎿  Wrote 91 lines to phase1_fundamentals/sram_sp/tb_sram_sp.sv
+       1 // Self-checking testbench for sram_sp
+       2 // Tests: sequential write/read, byte-enable masking, boundary a
+         ddresses
+       4 
+       5 module tb_sram_sp;
+       6 
+       7     // ---------------------------------------------------------
+         --------- DUT params
+       9     localparam int WIDTH   = 32;
+      10     localparam int N_BYTES = WIDTH / 8;
+     … +92 lines (ctrl+o to expand)
+
+● Write(phase2_rtl_modeling/sram_dp/sram_dp.sv)
+  ⎿  Wrote 76 lines to phase2_rtl_modeling/sram_dp/sram_dp.sv
+       1 // Synchronous True Dual-Port SRAM with read-write bypass
+       2 // Port A and Port B are fully independent with separate clocks.
+         (portA write + portB read),
+       4 //         the NEW data is forwarded to portB's output without w
+         aiting a cycle.
+         al-port designs.
+       6 `timescale 1ns/1ps
+       7 
+       9     parameter int DEPTH   = 1024,
+      10     parameter int WIDTH   = 32,
+     … +80 lines (ctrl+o to expand)
+
+● Write(phase2_rtl_modeling/fifo_async/fifo_async.sv)
+  ⎿  Wrote 83 lines to phase2_rtl_modeling/fifo_async/fifo_async.sv
+       1 // Asynchronous FIFO — safe for clock domain crossing (CDC)
+       2 // Gray-code pointers prevent metastability on the binary count 
+         comparison.
+       4 // Key invariant: FIFO is FULL when (wptr_gray XOR rptr_gray_syn
+         c) MSB differs in top 2 bits;
+       5 //               EMPTY when wptr_gray_sync == rptr_gray.
+       6 `timescale 1ns/1ps
+       7 
+       9     parameter int DEPTH = 16,   // must be power of 2
+      10     parameter int WIDTH = 8
+     … +86 lines (ctrl+o to expand)
+
+● Write(phase2_rtl_modeling/fifo_sync/fifo_sync.sv)
+  ⎿  Wrote 57 lines to phase2_rtl_modeling/fifo_sync/fifo_sync.sv
+       1 // Parameterized synchronous FIFO — single clock domain
+       2 // Circular buffer with binary read/write pointers.
+       3 // FWFT (First-Word-Fall-Through): rdata is valid without an rd_
+       4 `timescale 1ns/1ps
+       5 
+       6 module fifo_sync #(
+       7     parameter int DEPTH = 16,   // power of 2
+       8     parameter int WIDTH = 8,
+         0 = standard
+      10 ) (
+     … +51 lines (ctrl+o to expand)
+
+● Write(phase2_rtl_modeling/fifo_async/tb_fifo_async.sv)
+  ⎿  Wrote 91 lines to phase2_rtl_modeling/fifo_async/tb_fifo_async.sv
+       1 // Testbench for async FIFO — uses two independent clocks
+       2 // Tests: basic push/pop, full/empty flags, back-pressure, almos
+         t-full/empty
+       3 `timescale 1ns/1ps
+       4 
+       6 
+       7     localparam int DEPTH = 16;
+       8     localparam int WIDTH = 8;
+       9 
+      10     logic wclk = 0, rclk = 0;
+     … +91 lines (ctrl+o to expand)
+
+● Write(phase3_controllers/ahb_sram/ahb_sram_ctrl.sv)
+  ⎿  Wrote 92 lines to phase3_controllers/ahb_sram/ahb_sram_ctrl.sv
+       1 // AHB-lite slave: bridges an AHB-lite master to a synchronous S
+       2 // Implements: single-beat read/write, OKAY response, HRESP=0 al
+         ways
+       3 // AHB-lite timing: address phase → data phase (registered pipel
+       4 //
+       5 // HTRANS encoding: 2'b00=IDLE, 2'b10=NONSEQ (others treated as 
+       6 `timescale 1ns/1ps
+       7 
+       8 module ahb_sram_ctrl #(
+      10     parameter int DATA_W    = 32,
+     … +94 lines (ctrl+o to expand)
+
+● Write(phase3_controllers/sdram_ctrl/sdram_ctrl.sv)
+  ⎿  Wrote 241 lines to phase3_controllers/sdram_ctrl/sdram_ctrl.sv
+       1 // SDR SDRAM Controller — educational implementation
+       2 // Models a 16Mx16 SDR SDRAM (e.g. ISSI IS42S16160G)
+       3 // Supported commands: INIT sequence, ACTIVATE, READ, WRITE, PRE
+       4 // Timing constants are for CL=2, tRCD=2, tRP=2, tRAS=5 at 100 M
+         Hz (10 ns per cycle)
+       5 // All timing expressed in clock cycles for readability.
+       6 `timescale 1ns/1ps
+       7 
+       9     parameter int ROW_W    = 13,
+      10     parameter int COL_W    = 9,
+     … +252 lines (ctrl+o to expand)
+
+● Write(phase4_cache/direct_mapped/cache_dm.sv)
+  ⎿  Wrote 186 lines to phase4_cache/direct_mapped/cache_dm.sv
+       1 // Direct-mapped write-back cache
+       2 //
+       3 // Address breakdown (byte addresses):
+       4 //   [ADDR_W-1 : ADDR_W-TAG_W]  = tag
+       5 //   [ADDR_W-TAG_W-1 : OFFSET_W] = index
+       7 //
+       8 // Write policy: write-back + write-allocate
+       9 //   On a write miss: allocate a line (fetch from memory), then 
+         write.
+      10 //   On a write hit: update the line and set dirty bit.
+     … +202 lines (ctrl+o to expand)
+
+● Write(phase4_cache/direct_mapped/tb_cache_dm.sv)
+  ⎿  Wrote 128 lines to phase4_cache/direct_mapped/tb_cache_dm.sv
+       1 // Self-checking testbench for direct-mapped write-back cache
+       2 // Tests: read hit, write hit, read miss (clean), read miss (dir
+         ty evict), write miss (allocate)
+       3 `timescale 1ns/1ps
+       4 
+       6 
+       7     localparam int ADDR_W  = 16;
+       8     localparam int DATA_W  = 32;
+       9     localparam int LINE_W  = 128;
+      10     localparam int N_SETS  = 16;
+     … +129 lines (ctrl+o to expand)
+
+● Write(phase4_cache/set_associative/cache_2way.sv)
+  ⎿  Wrote 173 lines to phase4_cache/set_associative/cache_2way.sv
+       1 // 2-way set-associative write-back cache with pseudo-LRU replac
+         ement
+       2 //
+       4 //   After an access to way 0 → lru_bit = 1 (evict way 1 next)
+       5 //   After an access to way 1 → lru_bit = 0 (evict way 0 next)
+       6 //
+       7 // This is "true LRU" for 2 ways; pseudo-LRU matters for 4+ ways
+         .
+       9 
+      10 module cache_2way #(
+     … +186 lines (ctrl+o to expand)
+
+● Write(phase5_access_patterns/prefetch/prefetch_engine.sv)  ⎿  Wrote 123 lines to phase5_access_patterns/prefetch/prefetch_engine.sv
+       1 // Sequential stream prefetcher
+       3 // Detects when the CPU makes N_CONF consecutive accesses to lin
+         early increasing
+         rmed, it
+       5 // automatically issues prefetch requests for the next DEPTH_AHE
+       6 // before the CPU asks for them.
+       7 //
+         would have
+       9 // multiple stream buffers (typically 4-8) to handle multiple ac
+      10 `timescale 1ns/1ps
+     … +128 lines (ctrl+o to expand)
+
+● Write(phase5_access_patterns/bank_interleave/bank_interleaver.sv)
+  ⎿  Wrote 66 lines to
+     phase5_access_patterns/bank_interleave/bank_interleaver.sv
+       1 // DRAM bank interleaver — address mapper
+       2 //
+         t
+       4 // consecutive cache lines map to DIFFERENT banks. This hides tR
+         P/tRAS
+         arget
+       6 // already-open rows in different banks.
+       7 //
+       9 //   [ byte_offset | col_low | bank | rank | row | col_high ]
+      10 //   vs. naive: [ byte_offset | col | row | bank | rank ]
+     … +71 lines (ctrl+o to expand)
+
+● Write(phase6_coherence/mesi_2core/mesi_cache.sv)
+  ⎿  Wrote 250 lines to phase6_coherence/mesi_2core/mesi_cache.sv
+       1 // Single cache with MESI coherence protocol (snooping bus)
+       2 //
+       4 //   M (Modified)  — only copy, dirty. Must write back before an
+         other core reads.
+       5 //   E (Exclusive) — only copy, clean. Can silently transition t
+       6 //   S (Shared)    — may exist in other caches, clean. Must broa
+         dcast before write.
+       7 //   I (Invalid)   — line not present.
+       9 // Bus interface uses a split-transaction model:
+      10 //   - bus_req  : this cache wants the bus
+     … +291 lines (ctrl+o to expand)
+
+● Write(phase6_coherence/mesi_2core/tb_mesi_2core.sv)
+  ⎿  Wrote 193 lines to phase6_coherence/mesi_2core/tb_mesi_2core.sv
+       1 // 2-core MESI coherence testbench
+       2 // Exercises: read-read sharing, write invalidation, M→S interve
+         ntion, upgrade (S→M)
+       3 `timescale 1ns/1ps
+       4 
+       6 
+       7     localparam int ADDR_W = 16;
+       8     localparam int DATA_W = 32;
+       9     localparam int LINE_W = 64;
+      10     localparam int N_SETS = 8;
+     … +208 lines (ctrl+o to expand)
+
+● Now the four difficult capstone projects:
+
+● Write(projects/proj1_ecc_sram/ecc_secded.sv)
+  ⎿  Wrote 111 lines to projects/proj1_ecc_sram/ecc_secded.sv
+       1 // SECDED (Single-Error Correct, Double-Error Detect) for 64-bit
+       2 //
+       3 // Uses an extended Hamming code: 64 data bits + 7 parity bits +
+       4 // Parity bit positions: 1,2,4,8,16,32,64 (powers of 2 in 1-inde
+       5 // Overall parity bit (p0) covers all 72 bits — detects double e
+         rrors (but can't correct them).
+       7 // Encoding:
+       8 //   - Insert data bits at non-power-of-2 positions in a 72-bit 
+       9 //   - Each parity bit pi covers all positions with bit i set in
+      10 //
+     … +121 lines (ctrl+o to expand)
+
+● Write(projects/proj1_ecc_sram/ecc_sram.sv)
+  ⎿  Wrote 46 lines to projects/proj1_ecc_sram/ecc_sram.sv
+       1 // ECC-protected SRAM — wraps a 72-bit wide SRAM with SECDED enc
+         ode/decode
+       3 // On read:  load 72-bit codeword → decode → 64-bit data + error
+          flags
+       4 // Error injection: inject_en + inject_mask flips bits in the st
+       5 //                  to simulate hardware faults for verification
+       6 `timescale 1ns/1ps
+       7 
+       9     parameter int DEPTH = 256
+      10 ) (
+     … +48 lines (ctrl+o to expand)
+
+● Write(projects/proj1_ecc_sram/tb_ecc_sram.sv)
+  ⎿  Wrote 94 lines to projects/proj1_ecc_sram/tb_ecc_sram.sv
+       1 // ECC SRAM testbench — tests encode/decode correctness + single
+         /double error injection
+       2 `timescale 1ns/1ps
+       3 
+       4 module tb_ecc_sram;
+       6     localparam int DEPTH = 64;
+       7 
+       8     logic        clk = 0, ce_n = 1, we_n = 1;
+       9     logic [$clog2(DEPTH)-1:0] addr = 0;
+      10     logic [63:0] din = 0, dout;
+     … +98 lines (ctrl+o to expand)
+
+● Write(projects/proj2_mbist/mbist_engine.sv)
+  ⎿  Wrote 208 lines to projects/proj2_mbist/mbist_engine.sv
+       1 // Memory Built-In Self-Test (MBIST) — March C- algorithm
+       2 //
+       3 // March C- sequence (N = number of words):
+       4 //   M0: ↑ { w0 }           write 0 to all, ascending
+       5 //   M1: ↑ { r0, w1 }       read 0, write 1, ascending
+       6 //   M2: ↑ { r1, w0 }       read 1, write 0, ascending
+       7 //   M3: ↓ { r0, w1 }       read 0, write 1, descending
+       8 //   M4: ↓ { r1, w0 }       read 1, write 0, descending
+       9 //   M5: ↓ { r0 }           read 0 from all, descending
+      10 //
+     … +211 lines (ctrl+o to expand)
+
+● Write(projects/proj2_mbist/tb_mbist.sv)
+  ⎿  Wrote 84 lines to projects/proj2_mbist/tb_mbist.sv
+       1 // MBIST testbench — tests fault-free memory and injects stuck-a
+         t faults
+       2 `timescale 1ns/1ps
+       3 
+       4 module tb_mbist;
+       6     localparam int MEM_DEPTH = 64;
+       7     localparam int MEM_WIDTH = 32;
+       8     localparam int ADDR_W    = $clog2(MEM_DEPTH);
+       9 
+      10     logic              clk = 0, rst_n = 0, start = 0;
+     … +86 lines (ctrl+o to expand)
+
+● Write(projects/proj3_dma_engine/dma_engine.sv)
+  ⎿  Wrote 166 lines to projects/proj3_dma_engine/dma_engine.sv
+       1 // Descriptor-chain DMA engine
+       3 // Operation:
+       4 //   1. Software writes the address of the first descriptor to d
+       5 //   2. The DMA fetches the descriptor from memory (5 words: src
+       6 //   3. It performs a burst copy: reads from src, writes to dst,
+          length bytes.
+         from next_desc and repeats.
+       8 //   5. When a descriptor with CHAIN=0 is processed, it asserts 
+       9 //
+         bytes):
+     … +182 lines (ctrl+o to expand)
+
+● Write(projects/proj3_dma_engine/tb_dma_engine.sv)
+  ⎿  Wrote 133 lines to projects/proj3_dma_engine/tb_dma_engine.sv
+       1 // DMA engine testbench
+       2 // Tests: single descriptor copy, 3-descriptor chain, zero-lengt
+         h descriptor
+       3 `timescale 1ns/1ps
+       4 
+       6 
+       7     localparam int ADDR_W = 32;
+       8     localparam int DATA_W = 32;
+       9 
+      10     logic             clk = 0, rst_n = 0;
+     … +141 lines (ctrl+o to expand)
+
+● Write(projects/proj4_memory_subsystem/mem_subsystem.sv)
+  ⎿  Wrote 240 lines to projects/proj4_memory_subsystem/mem_subsystem.sv
+       1 // Capstone Project: Complete Memory Subsystem
+       2 //
+       3 // Integrates:
+       4 //   - 2-way set-associative write-back L1 cache (cache_2way)
+       5 //   - AHB-lite CPU interface
+       6 //   - ECC-protected SRAM as "main memory" (ecc_sram)
+       7 //   - Prefetch engine monitoring L1 misses
+       8 //   - MBIST controller (takes over SRAM during test mode)
+       9 //
+      10 // Block diagram:
+     … +255 lines (ctrl+o to expand)
+
+● Now create the simulation run scripts and a master README:
+
+● Write(simulate.sh)
+  ⎿  Wrote 30 lines to simulate.sh
+      1 #!/bin/bash
+      2 # Compile and simulate any phase using Icarus Verilog (iverilog +
+         vvp)
+      3 # Usage: ./simulate.sh <path/to/tb.sv>  [extra .sv files...]
+      4 # Example: ./simulate.sh phase1_fundamentals/sram_sp/tb_sram_sp.s
+      5 
+      6 set -e
+      7 
+      8 TB=$1
+      9 shift
+     … +21 lines (ctrl+o to expand)
+
+● Write(projects/proj4_memory_subsystem/tb_mem_subsystem.sv)
+  ⎿  Wrote 112 lines to projects/proj4_memory_subsystem/tb_mem_subsystem.sv
+       1 // Integration testbench for the complete memory subsystem
+       2 // Tests: AHB write → cache fill → cache hit → prefetch triggere
+         d
+       3 `timescale 1ns/1ps
+       4 
+       6 
+       7     localparam int ADDR_W    = 16;
+       8     localparam int DATA_W    = 32;
+       9     localparam int LINE_W    = 128;
+      10     localparam int L1_SETS   = 16;
+     … +105 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 25 files across all phases. Here's a complete map of everything created:
+
+  ---
+  What Was Generated
+
+  Phase Scaffolds (16 files)
+
+  ┌───────┬─────────────────────────────────────┬────────────────────────────┐
+  │ Phase │                File                 │      What it teaches       │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P1    │ sram_sp/sram_sp.sv                  │ Synchronous SRAM with      │
+  │       │                                     │ byte-enables               │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P1    │ sram_sp/tb_sram_sp.sv               │ Self-checking testbench,   │
+  │       │                                     │ CE/WE/BEN timing           │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P1    │ rom_sync/rom_sync.sv                │ ROM inference from         │
+  │       │                                     │ $readmemh                  │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ Dual-port SRAM with        │
+  │ P2    │ sram_dp/sram_dp.sv                  │ read-write bypass +        │
+  │       │                                     │ conflict modes             │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P2    │ fifo_async/fifo_async.sv            │ Async FIFO with gray-code  │
+  │       │                                     │ pointers (CDC-safe)        │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ Incommensurate clocks (100 │
+  │ P2    │ fifo_async/tb_fifo_async.sv         │  MHz / 73 MHz), push/pop   │
+  │       │                                     │ race                       │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P2    │ fifo_sync/fifo_sync.sv              │ Sync FIFO, FWFT mode,      │
+  │       │                                     │ fill-level output          │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ AHB-lite slave → SRAM      │
+  │ P3    │ ahb_sram/ahb_sram_ctrl.sv           │ bridge, byte-enable from   │
+  │       │                                     │ HSIZE                      │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P3    │ sdram_ctrl/sdram_ctrl.sv            │ Full SDR SDRAM FSM: INIT,  │
+  │       │                                     │ ACT, RD, WR, PRE, REF      │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P4    │ direct_mapped/cache_dm.sv           │ Direct-mapped write-back   │
+  │       │                                     │ cache with dirty-evict FSM │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ Tests all 4 miss types     │
+  │ P4    │ direct_mapped/tb_cache_dm.sv        │ (clean, dirty evict, write │
+  │       │                                     │  miss, hit)                │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P4    │ set_associative/cache_2way.sv       │ 2-way set-associative with │
+  │       │                                     │  pseudo-LRU                │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ Stream prefetcher —        │
+  │ P5    │ prefetch/prefetch_engine.sv         │ detects stride, issues N   │
+  │       │                                     │ lines ahead                │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P5    │ bank_interleave/bank_interleaver.sv │ DRAM bank interleaving     │
+  │       │                                     │ address mapper             │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │ P6    │ mesi_2core/mesi_cache.sv            │ Per-cache MESI state       │
+  │       │                                     │ machine with snooping bus  │
+  ├───────┼─────────────────────────────────────┼────────────────────────────┤
+  │       │                                     │ 2-core bus arbiter,        │
+  │ P6    │ mesi_2core/tb_mesi_2core.sv         │ I→E→S→M coherence          │
+  │       │                                     │ transitions                │
+  └───────┴─────────────────────────────────────┴────────────────────────────┘
+
+  Capstone Projects (9 files)
+
+  ┌─────────────────┬────────────┬──────────────────────────────────────────┐
+  │     Project     │ Difficulty │              What you build              │
+  ├─────────────────┼────────────┼──────────────────────────────────────────┤
+  │ Proj 1: ECC     │ ★★★☆       │ SECDED encoder/decoder for 64-bit data,  │
+  │ SRAM            │            │ error injection port, SEC/DED flags      │
+  ├─────────────────┼────────────┼──────────────────────────────────────────┤
+  │ Proj 2: MBIST   │ ★★★☆       │ March C- algorithm FSM, stuck-at fault   │
+  │                 │            │ injection, fail address capture          │
+  ├─────────────────┼────────────┼──────────────────────────────────────────┤
+  │ Proj 3: DMA     │ ★★★★       │ Descriptor-chain DMA: fetch descriptor → │
+  │ Engine          │            │  burst copy → chain to next              │
+  ├─────────────────┼────────────┼──────────────────────────────────────────┤
+  │ Proj 4: Memory  │ ★★★★★      │ Integration: AHB CPU → L1 cache →        │
+  │ Subsystem       │            │ prefetcher → ECC SRAM → MBIST            │
+  └─────────────────┴────────────┴──────────────────────────────────────────┘
+
+  How to simulate (needs Icarus Verilog)
+
+  # Install: sudo apt install iverilog
+  # Phase 1 SRAM
+  ./simulate.sh phase1_fundamentals/sram_sp/tb_sram_sp.sv
+
+  # Async FIFO (2 clocks)
+  ./simulate.sh phase2_rtl_modeling/fifo_async/tb_fifo_async.sv
+
+  # Cache with memory model
+  ./simulate.sh phase4_cache/direct_mapped/tb_cache_dm.sv
+
+  # ECC with fault injection
+  ./simulate.sh projects/proj1_ecc_sram/tb_ecc_sram.sv
+
+  # View waveforms
+  gtkwave sim_out/tb_sram_sp.vcd
+
+  Suggested order of attack
+
+  1. Get Phase 1 TB passing → understand timing
+  2. Extend sram_dp with X_ON_CONFLICT mode and observe hazards
+  3. Tackle cache_dm — trace the dirty-evict path in GTKWave
+  4. Add a 4-way version of cache_2way using 2-bit LRU tree
+  5. Build Proj 1 ECC → then wire it into Proj 4 to replace the stub
+
+✻ Brewed for 8m 49s
+
+❯ /export                                                                       
+  ⎿  Export cancelled
